@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rehabilitation Center Builder</title>
+  <style>
+    :root {
+      --bg: #f6f7f2;
+      --card: #ffffff;
+      --ink: #2f3340;
+      --muted: #667085;
+      --accent: #8b0a7a;
+      --accent-soft: #f6e6f2;
+      --green: #8da36c;
+      --green-soft: #eef3e7;
+      --line: #d9dfd0;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f9faf7 0%, #eef2e7 100%);
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(139,10,122,0.95), rgba(141,163,108,0.92));
+      color: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.08rem;
+      max-width: 900px;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 12px 0 6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      border: 1px solid #cfd6c4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .checks {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--green-soft);
+      border: 1px solid #d8e2cb;
+    }
+
+    .check input { margin-top: 4px; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stage-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fcfcfb;
+    }
+
+    .stage-box h4 {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 1rem;
+    }
+
+    .score-panel {
+      position: sticky;
+      top: 18px;
+    }
+
+    .score-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0 4px;
+    }
+
+    .meter {
+      height: 18px;
+      width: 100%;
+      background: #e9edde;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d4ddc8;
+      margin: 8px 0 14px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c04ab1, #8da36c);
+      transition: width 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .secondary {
+      background: var(--green-soft);
+      color: #405132;
+      border: 1px solid #cfdbc0;
+    }
+
+    .teacher-note {
+      background: #fffaf2;
+      border: 1px solid #ead9b9;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .results-list {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .topbar, .grid, .stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .score-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Design a Rehabilitation Center</h1>
+      <p>Create a rehabilitation center that addresses the 8 stages of change, root causes of addiction, treatment modalities, historical problems in alcohol treatment, and barriers faced by women. Complete the boxes, then check your effectiveness score at the end.</p>
+    </section>
+
+    <div class="topbar">
+      <section class="card">
+        <div class="badge">In-Class Builder</div>
+        <h2>Center Identity</h2>
+        <label for="centerName">Name of your rehabilitation center</label>
+        <input id="centerName" type="text" placeholder="Example: Renewal Path Recovery Center" />
+
+        <label for="mission">Mission statement</label>
+        <textarea id="mission" placeholder="What is your center trying to do, and who is it trying to serve?"></textarea>
+
+        <label for="environment">Describe the environment</label>
+        <textarea id="environment" placeholder="Warm, healing, community-based, family-friendly, trauma-informed, etc."></textarea>
+
+        <div class="teacher-note">
+          <strong>Teacher prompt:</strong> Remind students that addiction should not be treated only as a moral failure. Their center should reflect a disease, mental health, and coping-based perspective.
+        </div>
+      </section>
+
+      <aside class="card score-panel">
+        <div class="badge">Effectiveness Ranking</div>
+        <h3>Your Center Score</h3>
+        <div class="score-number" id="scoreValue">0%</div>
+        <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+        <p id="scoreLabel"><strong>Not built yet.</strong> Start filling in your center plan.</p>
+        <div class="checks" id="missingList"></div>
+      </aside>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="section-title">1. Root Causes of Addiction</div>
+        <label for="coping">How will your center address unhealthy coping behaviors?</label>
+        <textarea id="coping" placeholder="Explain the coping skills, education, or therapy your center will provide."></textarea>
+
+        <label for="mentalHealth">How will your center address mental illness?</label>
+        <textarea id="mentalHealth" placeholder="Discuss anxiety, depression, trauma, PTSD, bipolar disorder, or co-occurring disorders."></textarea>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" class="score-item" data-points="8" /> We include mental health treatment</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="8" /> We teach coping skills</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="4" /> We explain why root causes matter</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">2. Treatment Modalities</div>
+        <label for="modalities">What treatment approaches will you use?</label>
+        <textarea id="modalities" placeholder="Medical detox, therapy, group counseling, family counseling, AA/12-step, outpatient, inpatient, peer support, medication-assisted treatment, etc."></textarea>
+
+        <label for="modalityReason">Why did you choose these modalities?</label>
+        <textarea id="modalityReason" placeholder="Explain why these approaches make sense together."></textarea>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We include medical or detox support</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We include counseling or therapy</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We include group/self-help support</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We explain why these methods fit together</label>
+        </div>
+      </section>
+
+      <section class="card" style="grid-column: 1 / -1;">
+        <div class="section-title">3. 8 Stages of Change Plan</div>
+        <div class="stage-grid">
+          <div class="stage-box">
+            <h4>Pre-Contemplation</h4>
+            <textarea class="required-text" placeholder="How will you reach people who deny there is a problem?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Contemplation</h4>
+            <textarea class="required-text" placeholder="How will you help people who are conflicted about change?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Preparation</h4>
+            <textarea class="required-text" placeholder="How will you help clients prepare to change?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Action</h4>
+            <textarea class="required-text" placeholder="What active treatment and support will be offered?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Maintenance</h4>
+            <textarea class="required-text" placeholder="How will you support long-term recovery and habit change?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Relapse</h4>
+            <textarea class="required-text" placeholder="How will you respond without punishment when someone relapses?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Crisis / Rock Bottom</h4>
+            <textarea class="required-text" placeholder="What emergency or stabilization support will you offer?"></textarea>
+          </div>
+          <div class="stage-box">
+            <h4>Termination</h4>
+            <textarea class="required-text" placeholder="How will you support clients who no longer identify addiction as part of daily life?"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">4. Historical Problems in Alcohol Treatment</div>
+        <label for="historyFix">How will your center avoid the old punitive approach?</label>
+        <textarea id="historyFix" placeholder="Explain how your center differs from jail-like or punishment-based approaches."></textarea>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> Our center is not punitive</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> Our center treats addiction as more than a moral failure</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We clearly explain what went wrong historically</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">5. Women, Equity, and Access</div>
+        <label for="womenNeeds">How will your center address barriers women face in treatment?</label>
+        <textarea id="womenNeeds" placeholder="Consider trauma, childcare, pregnancy, stigma, financial barriers, co-occurring disorders, and gender-responsive care."></textarea>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We include trauma-informed care</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We address childcare or parenting needs</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We reduce stigma and improve access</label>
+          <label class="check"><input type="checkbox" class="score-item" data-points="5" /> We include women-specific supports</label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">6. Final Reflection</div>
+        <label for="whyEffective">Why do you think your rehabilitation center would be effective?</label>
+        <textarea id="whyEffective" placeholder="Make your strongest case."></textarea>
+
+        <label for="improve">If you had more money and resources, what would you improve?</label>
+        <textarea id="improve" placeholder="What would make your center even stronger?"></textarea>
+
+        <div class="actions">
+          <button class="primary" id="calculateBtn">Calculate Effectiveness</button>
+          <button class="secondary" id="resetBtn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Teacher Debrief</div>
+        <ul class="results-list small">
+          <li>Which centers focused most strongly on root causes rather than punishment?</li>
+          <li>How did groups differently support women and clients with co-occurring disorders?</li>
+          <li>Which stage of change was hardest to plan for, and why?</li>
+          <li>How did historical treatment approaches shape your design choices?</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const scoreValue = document.getElementById('scoreValue');
+    const meterFill = document.getElementById('meterFill');
+    const scoreLabel = document.getElementById('scoreLabel');
+    const missingList = document.getElementById('missingList');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function getTextCompletionPoints() {
+      let points = 0;
+      const missing = [];
+
+      const textChecks = [
+        ['centerName', 4, 'Add a center name.'],
+        ['mission', 6, 'Write the mission statement.'],
+        ['environment', 4, 'Describe the healing environment.'],
+        ['coping', 8, 'Explain coping-skills support.'],
+        ['mentalHealth', 8, 'Explain mental health treatment.'],
+        ['modalities', 8, 'List treatment modalities.'],
+        ['modalityReason', 6, 'Explain why your treatment plan fits together.'],
+        ['historyFix', 8, 'Explain how your center avoids punitive treatment.'],
+        ['womenNeeds', 10, 'Explain how your center supports women and removes barriers.'],
+        ['whyEffective', 6, 'Explain why your center would work.'],
+        ['improve', 4, 'Describe one improvement you would make.']
+      ];
+
+      textChecks.forEach(([id, val, msg]) => {
+        const el = document.getElementById(id);
+        if (el.value.trim().length > 10) {
+          points += val;
+        } else {
+          missing.push(msg);
+        }
+      });
+
+      const stages = Array.from(document.querySelectorAll('.required-text'));
+      const completedStages = stages.filter(t => t.value.trim().length > 10).length;
+      points += completedStages * 2;
+      if (completedStages < 8) {
+        missing.push(`Complete all 8 stages of change boxes (${completedStages}/8 finished).`);
+      }
+
+      return { points, missing };
+    }
+
+    function calculateScore() {
+      let total = 0;
+      const missing = [];
+      document.querySelectorAll('.score-item').forEach(item => {
+        if (item.checked) total += Number(item.dataset.points || 0);
+      });
+
+      const textResult = getTextCompletionPoints();
+      total += textResult.points;
+      missing.push(...textResult.missing);
+
+      const capped = Math.min(100, total);
+      scoreValue.textContent = `${capped}%`;
+      meterFill.style.width = `${capped}%`;
+
+      let label = 'Needs more detail.';
+      if (capped >= 90) label = 'Excellent: highly effective and well-designed.';
+      else if (capped >= 75) label = 'Strong: thoughtful and mostly complete.';
+      else if (capped >= 60) label = 'Good start: several strong ideas, but some gaps remain.';
+      else if (capped >= 40) label = 'Developing: important issues still need attention.';
+
+      scoreLabel.innerHTML = `<strong>${label}</strong>`;
+      missingList.innerHTML = '';
+
+      const uniqueMissing = [...new Set(missing)].slice(0, 8);
+      if (uniqueMissing.length) {
+        uniqueMissing.forEach(msg => {
+          const div = document.createElement('div');
+          div.className = 'check';
+          div.textContent = msg;
+          missingList.appendChild(div);
+        });
+      } else {
+        const div = document.createElement('div');
+        div.className = 'check';
+        div.textContent = 'You addressed all major required areas. Great work.';
+        missingList.appendChild(div);
+      }
+    }
+
+    calculateBtn.addEventListener('click', calculateScore);
+
+    resetBtn.addEventListener('click', () => {
+      document.querySelectorAll('textarea, input[type="text"]').forEach(el => el.value = '');
+      document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+      scoreValue.textContent = '0%';
+      meterFill.style.width = '0%';
+      scoreLabel.innerHTML = '<strong>Not built yet.</strong> Start filling in your center plan.';
+      missingList.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
